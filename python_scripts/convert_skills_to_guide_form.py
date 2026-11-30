@@ -899,6 +899,7 @@ def addKlassJobs():
     global additionalClassIcons
     global job_translations
     global klass_translations
+    global path_of_main_script
     allPartyMittigation={}
     partybonus = {
         "0": "",
@@ -1007,10 +1008,11 @@ def addKlassJobs():
         pvp = getQuestName(job)
 
         filecontent += 'slug: "klassen_und_jobs_' + job.lower() + '"\n'
-        if os.path.exists(f"{os.getcwd()}/assets/img/content/klassen/{job}.webp"):
+        classimgpath = f"{path_of_main_script}/assets/img/content/klassen/{job}.webp"
+        if os.path.exists(classimgpath):
             filecontent += f'image: "/assets/img/content/klassen/{job}.webp"\n'
         else:
-            print(f"Missing img: {os.getcwd()}/assets/img/content/klassen/{job}.webp")
+            print(f"Missing img: {path_of_main_script}/assets/img/content/klassen/{job}.webp")
         jobicon: str = getIconForJob(job_abb)
         if jobicon:
             filecontent += f'jobicon: "{jobicon}"\n'
@@ -1160,6 +1162,7 @@ def write_class_translation_file(job_translations, classname):
 
 def run(main_script=r"C:\Users\kamot\Documents\GitHub\DevFFXIVPocketGuide"):
     global path_of_main_script
+    print(os.getcwd())
     path_of_main_script = main_script
     get_class_translation_data()
     addKlassJobs()
